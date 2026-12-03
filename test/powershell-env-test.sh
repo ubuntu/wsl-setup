@@ -54,7 +54,8 @@ assert_powershell_env() {
 }
 
 # A powershell.exe that fails to start and prints a diagnostic: nothing may reach stderr.
-failing=$(stub_powershell failing <<'PSEOF'
+failing=$(
+	stub_powershell failing <<'PSEOF'
 echo "WSL(interop) ERROR: execv(powershell.exe) failed: Exec format error" >&2
 exit 1
 PSEOF
@@ -62,7 +63,8 @@ PSEOF
 assert_powershell_env "failing powershell.exe is silent" "${failing}" ""
 
 # A working powershell.exe: the value must pass through unchanged.
-working=$(stub_powershell working <<'PSEOF'
+working=$(
+	stub_powershell working <<'PSEOF'
 printf '%s' 'C:\Users\Test'
 PSEOF
 )
@@ -124,4 +126,3 @@ if [ "${failures}" -ne 0 ]; then
 	exit 1
 fi
 echo "All powershell_env tests passed"
-
